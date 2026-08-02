@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dapuyzxy — profil</title>
+<style>
+  :root{
+    --bg-1:#160B23;
+    --bg-2:#2B0F3B;
+    --plum:#4A1942;
+    --hotpink:#FF3E8E;
+    --amber:#FFB84D;
+    --ice:#F4EEFF;
+    --dim:#B9A6D9;
+    --card:#20122F;
+  }
+
+  *{box-sizing:border-box;}
+
+  @font-face{
+    font-family:'sys-display';
+    src:local('Arial Black');
+  }
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,62,142,0.20), transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(255,184,77,0.14), transparent 40%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2) 60%, #10081C 100%);
+    background-attachment:fixed;
+    font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color:var(--ice);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+  }
+
+  .noise{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  .stage{
+    width:100%;
+    max-width:420px;
+    padding:48px 22px 60px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* Signature element: holographic ID badge */
+  .badge{
+    position:relative;
+    border-radius:22px;
+    padding:28px 24px 26px;
+    background:linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015));
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+    overflow:hidden;
+    animation:rise 0.7s cubic-bezier(.2,.9,.25,1) both;
+  }
+
+  .badge::before{
+    content:"";
+    position:absolute;
+    top:-40%;
+    left:-20%;
+    width:70%;
+    height:180%;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.14) 47%, rgba(255,255,255,0.02) 55%, transparent 70%);
+    transform:rotate(8deg);
+    animation:sheen 6s ease-in-out infinite;
+  }
+
+  @keyframes sheen{
+    0%,100%{ transform:translateX(-10%) rotate(8deg); }
+    50%{ transform:translateX(60%) rotate(8deg); }
+  }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(18px) scale(.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .badge-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--dim);
+    margin-bottom:20px;
+  }
+
+  .dot-live{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:var(--amber);
+  }
+  .dot-live::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 10px var(--amber);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:.4; transform:scale(.7);}
+  }
+
+  .id-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  .avatar{
+    width:72px;height:72px;
+    border-radius:18px;
+    flex-shrink:0;
+    background:
+      linear-gradient(150deg, var(--hotpink), var(--amber));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Arial Black, sans-serif;
+    font-weight:900;
+    font-size:26px;
+    color:#1A0B26;
+    box-shadow:0 10px 24px -8px rgba(255,62,142,0.55);
+  }
+
+  .id-name{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin:0 0 3px;
+  }
+
+  .id-handle{
+    font-size:13px;
+    color:var(--dim);
+    margin:0;
+  }
+
+  .id-handle span{
+    color:var(--hotpink);
+  }
+
+  .divider{
+    height:1px;
+    margin:22px 0 18px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  }
+
+  .tagline{
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ice);
+    opacity:0.85;
+    margin:0 0 26px;
+  }
+
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .link{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    border-radius:14px;
+    text-decoration:none;
+    color:var(--ice);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.09);
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    overflow:hidden;
+  }
+
+  .link:hover, .link:focus-visible{
+    transform:translateY(-2px);
+    background:rgba(255,255,255,0.08);
+    border-color:rgba(255,255,255,0.22);
+    outline:none;
+  }
+
+  .link:focus-visible{
+    box-shadow:0 0 0 2px var(--amber);
+  }
+
+  .link .icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .link .icon svg{ width:20px; height:20px; }
+
+  .link-text{ flex:1; min-width:0; }
+
+  .link-title{
+    font-weight:700;
+    font-size:14.5px;
+    margin:0;
+  }
+
+  .link-sub{
+    font-size:12px;
+    color:var(--dim);
+    margin:1px 0 0;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .arrow{
+    color:var(--dim);
+    font-size:16px;
+    transition:transform .18s ease;
+  }
+  .link:hover .arrow{ transform:translateX(3px); color:var(--ice); }
+
+  .wa .icon{ background:linear-gradient(150deg,#25D366,#128C4F); }
+  .tt .icon{ background:linear-gradient(150deg,#1D1D1D,#000000); }
+  .dc .icon{ background:linear-gradient(150deg,#5865F2,#404EED); }
+
+  .foot{
+    text-align:center;
+    margin-top:26px;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--dim);
+    opacity:0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .badge, .badge::before, .dot-live::before{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="stage">
+  <div class="badge">
+    <div class="badge-top">
+      <span>Kartu Profil</span>
+      <span class="dot-live">online</span>
+    </div>
+
+    <div class="id-row">
+      <div class="avatar">D</div>
+      <div>
+        <p class="id-name">dapuyzxy</p>
+        <p class="id-handle">semua link di satu tempat <span>&middot;</span></p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="tagline">Halo, makasih udah mampir! Klik salah satu tombol di bawah buat chat, follow, atau connect ya.</p>
+
+    <div class="links">
+      <a class="link wa" href="https://wa.me/6288225041837" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.02 3.5a8.94 8.94 0 0 0-7.73 13.4L3.5 21l4.23-1.1a8.9 8.9 0 0 0 4.28 1.09h.01c4.93 0 8.94-4 8.95-8.93a8.87 8.87 0 0 0-2.62-6.29Zm-5.58 13.7h-.01a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.5.66.67-2.44-.18-.28a7.42 7.42 0 0 1 11.6-9.16 7.35 7.35 0 0 1 2.17 5.22c0 4.08-3.33 7.4-7.4 7.4l-.3-.01Zm4.06-5.54c-.22-.11-1.31-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.17-.48.06a6.05 6.05 0 0 1-1.78-1.1 6.68 6.68 0 0 1-1.23-1.53c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.4-.06-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.4.06-.6.28-.2.22-.8.78-.8 1.9 0 1.12.82 2.2.93 2.35.11.15 1.6 2.44 3.87 3.42.54.23.96.37 1.29.48.54.17 1.04.15 1.43.09.44-.07 1.31-.53 1.5-1.05.18-.51.18-.95.13-1.05-.05-.1-.2-.16-.42-.27Z"/></svg>
+        </span>
+        <div class="link-text">
+          <p class="link-title">WhatsApp</p>
+          <p class="link-sub">Langsung chat aku</p>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a class="link tt" href="https://www.tiktok.com/@dapuyzxy?_r=1&_t=ZS-98XLqAub8YU" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M16.5 3c.36 1.98 1.7 3.53 3.5 3.9V9.6a6.9 6.9 0 0 1-3.5-1.14v6.62a5.86 5.86 0 1 1-5.86-5.86c.2 0 .4.01.6.04v2.72a3.14 3.14 0 1 0 2.2 3v-12h3.06Z"/></svg>
+        </span>
+        <div class="link-text">
+          <p class="link-title">TikTok</p>
+          <p class="link-sub">@dapuyzxy</p>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a class="link dc" href="https://discord.com/channels/@me" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M20.3 5.36A17.6 17.6 0 0 0 15.9 4c-.2.36-.43.83-.6 1.2a16.3 16.3 0 0 0-4.6 0c-.16-.37-.4-.84-.6-1.2a17.5 17.5 0 0 0-4.4 1.36C3.4 8.7 2.7 11.94 3 15.14a17.7 17.7 0 0 0 5.36 2.7c.43-.58.82-1.2 1.15-1.86-.63-.24-1.23-.53-1.8-.87.15-.11.3-.23.44-.35a12.6 12.6 0 0 0 10.7 0c.14.12.29.24.44.35-.57.34-1.17.63-1.8.87.33.66.72 1.28 1.15 1.86a17.6 17.6 0 0 0 5.36-2.7c.36-3.7-.6-6.9-2.7-9.78ZM9.7 13.1c-.8 0-1.46-.75-1.46-1.66 0-.92.64-1.67 1.46-1.67.82 0 1.48.76 1.46 1.67 0 .91-.64 1.66-1.46 1.66Zm4.6 0c-.8 0-1.46-.75-1.46-1.66 0-.92.65-1.67 1.46-1.67.82 0 1.48.76 1.46 1.67 0 .91-.63 1.66-1.46 1.66Z"/></svg>
+        </span>
+        <div class="link-text">
+          <p class="link-title">Discord</p>
+          <p class="link-sub">Buka Discord app</p>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="foot">dibuat dengan &hearts;</p>
+</div>
+</body>
+</html>
